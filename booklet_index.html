@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratea's Booklet | Dimmed Vintage</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Libre Baskerville', serif;
+        }
+
+        body {
+            /* Dimmed, muted background tones */
+            background: radial-gradient(circle at center, #E5DCD3 0%, #D7CCC0 100%);
+            color: #5D4D4D; 
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Subdued Sparkle Trail */
+        .sparkle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: #B49A8E;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.6;
+            animation: sparkle-fade 1.2s linear forwards;
+        }
+
+        @keyframes sparkle-fade {
+            0% { transform: scale(1) translateY(0); opacity: 0.6; }
+            100% { transform: scale(0) translateY(15px); opacity: 0; }
+        }
+
+        /* Muted Background Orbs */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: #CDB4B6; 
+            filter: blur(120px);
+            top: 5%;
+            left: 10%;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #B49A8E; 
+            filter: blur(120px);
+            bottom: 10%;
+            right: 10%;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .watermark-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.04; 
+            transform: rotate(-15deg) scale(1.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .watermark-row {
+            display: flex;
+            white-space: nowrap;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 22px;
+            color: #5D4D4D;
+            letter-spacing: 8px;
+            margin: 30px 0;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            height: 92vh;
+            /* Matte parchment effect */
+            background: rgba(235, 228, 220, 0.9); 
+            border: 1px solid #B49A8E;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        header {
+            padding: 25px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #CDB4B6;
+            background: rgba(180, 154, 142, 0.1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #4A3737;
+            letter-spacing: 1px;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #B49A8E;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .feed {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .feed::-webkit-scrollbar { width: 3px; }
+        .feed::-webkit-scrollbar-thumb { background: #B49A8E; }
+
+        .create-post {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid #CDB4B6;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-glow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #B49A8E;
+            background: #D7CCC0;
+        }
+
+        .input-box {
+            flex: 1;
+            color: #8E7C7C;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .post-card {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid #CDB4B6;
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .user-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            color: #4A3737;
+        }
+
+        .user-info p {
+            font-size: 10px;
+            color: #A68B80;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .post-content {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #5D4D4D;
+            margin: 12px 0;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid rgba(205, 180, 182, 0.4);
+            padding-top: 12px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #8E7C7C;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .action-btn.active {
+            color: #A68B80;
+        }
+
+        nav {
+            background: rgba(235, 228, 220, 1);
+            border-top: 1px solid #CDB4B6;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .nav-item {
+            color: #8E7C7C;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .nav-item.active {
+            color: #A68B80;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="watermark-overlay">
+        <div class="watermark-row">VINTAGE COLLECTION • VINTAGE COLLECTION • VINTAGE COLLECTION</div>
+        <div class="watermark-row">VINTAGE COLLECTION • VINTAGE COLLECTION • VINTAGE COLLECTION</div>
+        <div class="watermark-row">VINTAGE COLLECTION • VINTAGE COLLECTION • VINTAGE COLLECTION</div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">Ratea's Booklet</div>
+            <div class="pulse-dot"></div>
+        </header>
+
+        <div class="feed">
+            <div class="create-post">
+                <div class="avatar-glow"></div>
+                <div class="input-box">Write what's on your mind...</div>
+            </div>
+
+            <div class="post-card">
+                <div class="user-info">
+                    <h4>Aria_Rose_Design</h4>
+                    <p>Status: Active • 2h ago</p>
+                </div>
+                <div class="post-content">
+                    Finishing the stitches of my blanket, making sure it looks timeless 🕊️✨
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn active">❤ 128 Admired</button>
+                    <button class="action-btn">✉ 42 Letters</button>
+                </div>
+            </div>
+
+            <div class="post-card">
+                <div class="user-info">
+                    <h4>Jessica_Alicia</h4>
+                    <p>Status: Offline • 1h ago</p>
+                </div>
+                <div class="post-content">
+                    Somebody mind recommending me a good cafe? Feeling like wanting to try something new.
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn">❤ 94 Admired</button>
+                    <button class="action-btn">✉ 19 Letters</button>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#" class="nav-item active">DIARY</a>
+            <a href="#" class="nav-item">PARLOR</a>
+            <a href="#" class="nav-item">ARCHIVE</a>
+        </nav>
+    </div>
+
+    <script>
+        document.addEventListener('mousemove', function(e) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            
+            const size = Math.random() * 5 + 3 + 'px';
+            sparkle.style.width = size;
+            sparkle.style.height = size;
+            
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
